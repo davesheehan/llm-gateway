@@ -1,0 +1,17 @@
+[project]
+name = "llm-gateway"
+version = "0.1.0"
+description = "LLM gateway: routing, fallback, caching, rate limits, cost and latency metrics"
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.110", "httpx>=0.27", "uvicorn>=0.29", "redis>=5"]
+[project.optional-dependencies]
+dev = ["pytest>=8", "fakeredis[lua]>=2.20"]
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools]
+packages = ["gateway"]
+[tool.setuptools.package-data]
+gateway = ["*.html"]
+[tool.pytest.ini_options]
+pythonpath = ["."]

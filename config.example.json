@@ -1,0 +1,13 @@
+{
+  "keys": {"dev-key": "local-dev"},
+  "admin_key": "dev-admin",
+  "daily_budget": {"local-dev": 1.0},
+  "rate_per_second": 5,
+  "burst": 10,
+  "cache_ttl_seconds": 300,
+  "providers": {
+    "small": {"base_url": "mock", "model": "mock-small", "price_in": 0.1, "price_out": 0.4, "latency": 0.05},
+    "large": {"base_url": "mock", "model": "mock-large", "price_in": 2.0, "price_out": 8.0, "latency": 0.2}
+  },
+  "routes": {"cheap": ["small", "large"], "best": ["large", "small"]}
+}

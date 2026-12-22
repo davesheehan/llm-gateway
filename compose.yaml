@@ -1,0 +1,28 @@
+# Two gateways sharing one Redis: http://localhost:8000 and http://localhost:8001
+x-gateway: &gateway
+  build: .
+  env_file: gateway.env
+  environment:
+    GATEWAY_CONFIG: config.real.json
+    REDIS_URL: redis://redis:6379/0
+    OLLAMA_URL: http://host.docker.internal:11434/v1
+  extra_hosts: ["host.docker.internal:host-gateway"]
+  depends_on:
+    redis: {condition: service_healthy}
+  restart: unless-stopped
+
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]  # spending survives a restart
+    volumes: ["redis-data:/data"]
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 3s, retries: 10}
+  gateway-a:
+    <<: *gateway
+    ports: ["127.0.0.1:8000:8000"]  # this computer only
+  gateway-b:
+    <<: *gateway
+    ports: ["127.0.0.1:8001:8000"]
+
+volumes:
+  redis-data:

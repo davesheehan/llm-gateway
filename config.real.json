@@ -1,0 +1,17 @@
+{
+  "keys": {"${GATEWAY_KEY}": "me"},
+  "admin_key": "${GATEWAY_ADMIN_KEY}",
+  "daily_budget": {"me": 0.25},
+  "redis_url": "${REDIS_URL}",
+  "rate_per_second": 5,
+  "burst": 10,
+  "cache_ttl_seconds": 300,
+  "breaker_cooldown_seconds": 15,
+  "providers": {
+    "qwen-local": {"base_url": "${OLLAMA_URL:-http://localhost:11434/v1}", "model": "${OLLAMA_MODEL}",
+                   "price_in": 0, "price_out": 0, "timeout": 120, "max_output_tokens": 4096},
+    "claude": {"base_url": "https://api.anthropic.com/v1", "model": "claude-sonnet-5-6", "api_key_env": "ANTHROPIC_API_KEY",
+               "price_in": 2.0, "price_out": 10.0, "timeout": 60, "max_output_tokens": 4096}
+  },
+  "routes": {"local-first": ["qwen-local", "claude"], "claude-first": ["claude", "qwen-local"], "local-only": ["qwen-local"]}
+}
