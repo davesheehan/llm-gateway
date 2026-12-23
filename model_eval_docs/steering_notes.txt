@@ -1,0 +1,170 @@
+PROJECT BEACON: STEERING GROUP NOTES
+New HR and payroll system. Weekly meetings, latest last.
+
+MEETING 1: 15 January 2026
+Present: Daniel Osei (sponsor), Priya Nair (legal liaison), Tomasz Zielinski (payroll), Helen Marsh (change), Orla Byrne (data), Lena Vogt (Germany)
+1.1 The communications team shared a draft of the staff newsletter item. Comments to be sent by email.
+1.2 Go-live date for the new HR system confirmed as 1 June 2026.
+1.3 The training team reported positive feedback on the sample videos.
+1.4 Interface tests with the time recording system continued as planned.
+1.5 Budget set at 1.80 million euro.
+1.6 Two members of the test team were on leave, and cover was arranged.
+1.7 The change network met on Tuesday and had no new concerns to raise.
+1.8 ACTION: Priya Nair to confirm the data retention rules with Legal by 23 January.
+1.9 A question about the name of the new system was raised again. The working title stays.
+1.10 An update on the intranet search project was given for information only.
+
+MEETING 2: 22 January 2026
+Present: Daniel Osei (sponsor), Priya Nair (legal liaison), Tomasz Zielinski (payroll), Helen Marsh (change), Orla Byrne (data), Lena Vogt (Germany)
+2.1 The change network met on Tuesday and had no new concerns to raise.
+2.2 Priya Nair reported that Legal needs another week on data retention. Action stays open.
+2.3 The supplier's monthly service report was received and will be circulated.
+2.4 An update on the intranet search project was given for information only.
+2.5 The communications team shared a draft of the staff newsletter item. Comments to be sent by email.
+2.6 The room booking for the next two meetings was changed because of building work.
+2.7 The training team reported positive feedback on the sample videos.
+2.8 The group thanked the Krakow team for hosting the workshop.
+
+MEETING 3: 29 January 2026
+Present: Daniel Osei (sponsor), Priya Nair (legal liaison), Tomasz Zielinski (payroll), Helen Marsh (change), Orla Byrne (data), Lena Vogt (Germany)
+3.1 The group noted that attendance at the drop-in sessions was steady.
+3.2 Priya Nair closed the data retention action. Legal approved a period of seven years for payroll records.
+3.3 An update on the intranet search project was given for information only.
+3.4 The supplier's monthly service report was received and will be circulated.
+3.5 RISK: the payroll supplier has not confirmed a test environment.
+3.6 The training team reported positive feedback on the sample videos.
+3.7 Interface tests with the time recording system continued as planned.
+3.8 The group reviewed the list of reports to be retired and had no objections.
+3.9 A question about the name of the new system was raised again. The working title stays.
+
+MEETING 4: 05 February 2026
+Present: Daniel Osei (sponsor), Priya Nair (legal liaison), Tomasz Zielinski (payroll), Helen Marsh (change), Lena Vogt (Germany)
+4.1 The project site was restructured, and old links will redirect for three months.
+4.2 ACTION: Tomasz Zielinski to get a written date for the test environment from the payroll supplier by 13 February.
+4.3 The dashboard colours will be updated so that they can be read by people with colour blindness.
+4.4 An update on the intranet search project was given for information only.
+4.5 The change network met on Tuesday and had no new concerns to raise.
+4.6 The integration team finished mapping another batch of fields and saw no surprises.
+4.7 A question about the name of the new system was raised again. The working title stays.
+4.8 Two members of the test team were on leave, and cover was arranged.
+
+MEETING 5: 12 February 2026
+Present: Daniel Osei (sponsor), Priya Nair (legal liaison), Tomasz Zielinski (payroll), Helen Marsh (change), Orla Byrne (data), Lena Vogt (Germany)
+5.1 The room booking for the next two meetings was changed because of building work.
+5.2 Supplier test environment promised for 2 March. Tomasz Zielinski closed his action.
+5.3 The group thanked the Krakow team for hosting the workshop.
+5.4 The group noted that attendance at the drop-in sessions was steady.
+5.5 ACTION: Helen Marsh to agree the list of 40 pilot users with department heads by 27 February.
+5.6 The training team reported positive feedback on the sample videos.
+5.7 The dashboard colours will be updated so that they can be read by people with colour blindness.
+5.8 There was a discussion about parking at the Leeds office, which was taken offline.
+5.9 The project site was restructured, and old links will redirect for three months.
+
+MEETING 6: 19 February 2026
+Present: Daniel Osei (sponsor), Priya Nair (legal liaison), Tomasz Zielinski (payroll), Helen Marsh (change), Orla Byrne (data), Lena Vogt (Germany)
+6.1 A question about the name of the new system was raised again. The working title stays.
+6.2 Because of the late test environment, go-live moved from 1 June to 29 June 2026.
+6.3 There was a discussion about parking at the Leeds office, which was taken offline.
+6.4 The dashboard colours will be updated so that they can be read by people with colour blindness.
+6.5 Helen Marsh has 25 of 40 pilot users. Action stays open.
+6.6 The project site was restructured, and old links will redirect for three months.
+6.7 The training team reported positive feedback on the sample videos.
+6.8 Interface tests with the time recording system continued as planned.
+6.9 Two members of the test team were on leave, and cover was arranged.
+
+MEETING 7: 26 February 2026
+Present: Daniel Osei (sponsor), Priya Nair (legal liaison), Tomasz Zielinski (payroll), Helen Marsh (change), Orla Byrne (data), Lena Vogt (Germany)
+7.1 The integration team finished mapping another batch of fields and saw no surprises.
+7.2 Test environment arrived two days late, on 4 March.
+7.3 The communications team shared a draft of the staff newsletter item. Comments to be sent by email.
+7.4 The room booking for the next two meetings was changed because of building work.
+7.5 Helen Marsh closed the pilot user action with 40 names.
+7.6 The project site was restructured, and old links will redirect for three months.
+7.7 The group thanked the Krakow team for hosting the workshop.
+7.8 The group reviewed the list of reports to be retired and had no objections.
+7.9 An update on the intranet search project was given for information only.
+
+MEETING 8: 05 March 2026
+Present: Daniel Osei (sponsor), Priya Nair (legal liaison), Tomasz Zielinski (payroll), Helen Marsh (change), Lena Vogt (Germany)
+8.1 There was a discussion about parking at the Leeds office, which was taken offline.
+8.2 Orla Byrne requested an additional 240,000 euro for data cleaning. The group asked for a breakdown before deciding.
+8.3 The room booking for the next two meetings was changed because of building work.
+8.4 The group noted that attendance at the drop-in sessions was steady.
+8.5 ACTION: Orla Byrne to bring a cost breakdown to the next meeting.
+8.6 The supplier's monthly service report was received and will be circulated.
+8.7 The change network met on Tuesday and had no new concerns to raise.
+8.8 An update on the intranet search project was given for information only.
+8.9 The group reviewed the list of reports to be retired and had no objections.
+
+MEETING 9: 12 March 2026
+Present: Daniel Osei (sponsor), Priya Nair (legal liaison), Tomasz Zielinski (payroll), Helen Marsh (change), Orla Byrne (data), Lena Vogt (Germany)
+9.1 The group reviewed the list of reports to be retired and had no objections.
+9.2 Orla Byrne presented the breakdown. Daniel Osei, as sponsor, approved 180,000 euro of the 240,000 requested. Budget is now 1.98 million euro.
+9.3 There was a discussion about parking at the Leeds office, which was taken offline.
+9.4 The supplier's monthly service report was received and will be circulated.
+9.5 Works council in Germany asked for a consultation before any German data is loaded.
+9.6 The room booking for the next two meetings was changed because of building work.
+9.7 The project site was restructured, and old links will redirect for three months.
+9.8 The dashboard colours will be updated so that they can be read by people with colour blindness.
+9.9 The communications team shared a draft of the staff newsletter item. Comments to be sent by email.
+
+MEETING 10: 19 March 2026
+Present: Daniel Osei (sponsor), Priya Nair (legal liaison), Tomasz Zielinski (payroll), Helen Marsh (change), Orla Byrne (data), Lena Vogt (Germany)
+10.1 The room booking for the next two meetings was changed because of building work.
+10.2 ACTION: Lena Vogt to agree a consultation timetable with the works council by 10 April.
+10.3 The group reviewed the list of reports to be retired and had no objections.
+10.4 The group noted that attendance at the drop-in sessions was steady.
+10.5 Testing found 61 defects, of which 7 are critical.
+10.6 The project site was restructured, and old links will redirect for three months.
+10.7 The dashboard colours will be updated so that they can be read by people with colour blindness.
+10.8 The integration team finished mapping another batch of fields and saw no surprises.
+10.9 There was a discussion about parking at the Leeds office, which was taken offline.
+
+MEETING 11: 26 March 2026
+Present: Daniel Osei (sponsor), Priya Nair (legal liaison), Tomasz Zielinski (payroll), Helen Marsh (change), Orla Byrne (data), Lena Vogt (Germany)
+11.1 The dashboard colours will be updated so that they can be read by people with colour blindness.
+11.2 Lena Vogt reported that the works council needs six weeks from 13 April. Germany cannot go live with the other countries.
+11.3 The room booking for the next two meetings was changed because of building work.
+11.4 The group reviewed the list of reports to be retired and had no objections.
+11.5 Decision: Germany is split out as a second phase. Date for Germany not set.
+11.6 An update on the intranet search project was given for information only.
+11.7 Interface tests with the time recording system continued as planned.
+11.8 The group noted that attendance at the drop-in sessions was steady.
+11.9 The communications team shared a draft of the staff newsletter item. Comments to be sent by email.
+
+MEETING 12: 02 April 2026
+Present: Daniel Osei (sponsor), Priya Nair (legal liaison), Tomasz Zielinski (payroll), Helen Marsh (change), Lena Vogt (Germany)
+12.1 The room booking for the next two meetings was changed because of building work.
+12.2 Critical defects down from 7 to 3.
+12.3 The training team reported positive feedback on the sample videos.
+12.4 The dashboard colours will be updated so that they can be read by people with colour blindness.
+12.5 ACTION: Tomasz Zielinski to produce a plan for running old and new payroll in parallel by 24 April.
+12.6 Interface tests with the time recording system continued as planned.
+12.7 A question about the name of the new system was raised again. The working title stays.
+12.8 The group thanked the Krakow team for hosting the workshop.
+12.9 The group noted that attendance at the drop-in sessions was steady.
+
+MEETING 13: 09 April 2026
+Present: Daniel Osei (sponsor), Priya Nair (legal liaison), Tomasz Zielinski (payroll), Helen Marsh (change), Orla Byrne (data), Lena Vogt (Germany)
+13.1 The group thanked the Krakow team for hosting the workshop.
+13.2 Finance asked that go-live avoid the half-year close. Go-live moved from 29 June to 13 July 2026 for every country except Germany.
+13.3 The group noted that attendance at the drop-in sessions was steady.
+13.4 The room booking for the next two meetings was changed because of building work.
+13.5 Tomasz Zielinski has not finished the parallel payroll plan. New due date 8 May.
+13.6 The supplier's monthly service report was received and will be circulated.
+13.7 The group reviewed the list of reports to be retired and had no objections.
+13.8 A question about the name of the new system was raised again. The working title stays.
+13.9 An update on the intranet search project was given for information only.
+
+MEETING 14: 16 April 2026
+Present: Daniel Osei (sponsor), Priya Nair (legal liaison), Tomasz Zielinski (payroll), Helen Marsh (change), Orla Byrne (data), Lena Vogt (Germany)
+14.1 The training team reported positive feedback on the sample videos.
+14.2 Critical defects down to 1.
+14.3 The dashboard colours will be updated so that they can be read by people with colour blindness.
+14.4 The group noted that attendance at the drop-in sessions was steady.
+14.5 ACTION: Helen Marsh to publish the training timetable by 15 May.
+14.6 Interface tests with the time recording system continued as planned.
+14.7 The supplier's monthly service report was received and will be circulated.
+14.8 ACTION: Lena Vogt to propose a go-live date for Germany by 22 May.
+14.9 An update on the intranet search project was given for information only.
+14.10 The integration team finished mapping another batch of fields and saw no surprises.

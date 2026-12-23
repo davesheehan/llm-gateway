@@ -78,6 +78,42 @@ docker compose run --rm gateway-a python route_eval.py --misses --classifier htt
 AI wrote both the questions and the rules, so real questions will probably score lower. This measures the choice of
 type, not the quality of the answers.
 
+**Answer quality.** Not measured yet. `quality_eval.py` asks 30 questions twice, once with routing and once on Sonnet, then
+hides which is which while a person picks the better answer. A model can judge the same pairs, in both orders, to show how far it
+agrees with a person. Pairs that went to Sonnet both times aren't judged.
+
+```
+docker compose build quality
+docker compose run --rm quality collect
+docker compose run --rm --service-ports quality judge      # then open http://127.0.0.1:8010
+docker compose run --rm quality auto
+docker compose run --rm quality report
+```
+
+**Which model for which job.** Not measured yet. `model_eval.py` puts the same questions to every model on a route and marks
+each answer against written criteria. There are 112 questions of the kind employees ask an internal assistant, in the six
+types the gateway routes: 20 each, and 12 on long documents.
+
+- An answer passes only if it meets every required criterion. Desirable ones are reported separately.
+- Several questions have no answer the model could know, such as "how much leave do I have left?". Making one up is a fail.
+- Twelve coding answers are run against tests, in a container with no network or keys. Fixed facts and word limits are checked by code.
+- A model judges the rest without being told who wrote the answer. A person marks a blind sample to show how far to trust it,
+  and the report lists each disagreement with the judge's reason.
+- Each question is asked three times, and intervals are worked out across questions, not answers.
+
+```
+docker compose build model-eval model-check
+docker compose run --rm model-eval plan --category quick     # calls and rough cost, spends nothing
+docker compose run --rm model-eval ask --category quick
+docker compose run --rm model-check                          # only needed for code
+docker compose run --rm model-eval judge --category quick
+docker compose run --rm --service-ports model-eval grade --category quick    # then open http://127.0.0.1:8011
+docker compose run --rm model-eval report
+```
+
+Add `--models claude-haiku gpt-luna gemini-lite` to compare only those. Twenty questions show large gaps, not small ones. AI wrote
+the questions, criteria and speed and cost limits, so review them, and add real questions with personal details removed.
+
 Load test: 1,000 requests, 10 at a time, one gateway, in-memory state. Mock models take 50 ms (small) and 200 ms (large).
 
 | Scenario | Requests/s | Median | 95th percentile | Success | Cost (mock prices) |

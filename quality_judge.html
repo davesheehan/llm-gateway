@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind comparison</title>
+<style>
+  :root { color-scheme: light dark; --page: #fff; --panel: #eef2f6; --ink: #14233c; --soft: #52617a; --rule: #cbd4df; --focus: #1c62c4; }
+  @media (prefers-color-scheme: dark) { :root { --page: #131c2b; --panel: #1b2739; --ink: #e8edf5; --soft: #a3b1c6; --rule: #35445c; --focus: #6ba6ff; } }
+  * { box-sizing: border-box; } [hidden] { display: none !important; }
+  body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: var(--page); color: var(--ink); font: 1rem/1.55 Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif; }
+  header, main { padding: 1.25rem 1.5rem; } main { flex: 1; padding-top: 0; }
+  h1 { font-size: 1.25rem; line-height: 1.4; margin: .25rem 0; white-space: pre-wrap; max-width: 60rem; overflow-wrap: anywhere; }
+  p { margin: .25rem 0; color: var(--soft); }
+  #pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  h2 { font-size: 1rem; margin: 0 0 .4rem; }
+  .text { background: var(--panel); padding: 1rem; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  footer { position: sticky; bottom: 0; background: var(--page); border-top: 1px solid var(--rule); padding: .9rem 1.5rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+  button { font: inherit; font-weight: 600; color: var(--ink); background: var(--panel); border: 1px solid var(--soft); border-radius: 4px; padding: .6rem 1rem; cursor: pointer; }
+  button:disabled { opacity: .5; } :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  @media (max-width: 45rem) { #pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <p id="progress" role="status">Loading…</p>
+  <h1 id="question"></h1>
+  <p id="reference"></p>
+</header>
+<main id="pair" hidden>
+  <section><h2>Answer A</h2><div class="text" id="a"></div></section>
+  <section><h2>Answer B</h2><div class="text" id="b"></div></section>
+</main>
+<footer id="votes" hidden>
+  <button data-vote="a">A is better (1)</button>
+  <button data-vote="b">B is better (2)</button>
+  <button data-vote="both_good">Same, both good (3)</button>
+  <button data-vote="both_poor">Same, both poor (4)</button>
+</footer>
+<script>
+const $ = id => document.getElementById(id), buttons = [...document.querySelectorAll("[data-vote]")];
+let pairs = [], now = null, busy = false;
+function show() {
+  now = pairs.find(p => !p.done);
+  const done = pairs.filter(p => p.done).length;
+  $("pair").hidden = $("votes").hidden = !now;
+  if (!now) { $("progress").textContent = `All ${pairs.length} pairs judged.`; $("question").textContent = "Finished. Press Ctrl+C in the terminal, then run the report."; $("reference").textContent = ""; return; }
+  $("progress").textContent = `Pair ${done + 1} of ${pairs.length}. Pick the answer you'd rather have been given.`;
+  $("question").textContent = now.question; $("a").textContent = now.a; $("b").textContent = now.b;
+  $("reference").textContent = now.reference ? "Expected answer: " + now.reference : "";
+  scrollTo(0, 0);
+}
+async function vote(v) {
+  if (busy || !now) return; busy = true; buttons.forEach(b => b.disabled = true);
+  try {
+    const r = await fetch("/vote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: now.id, vote: v }) });
+    if (!r.ok) throw new Error();
+    now.done = true; show();
+  } catch { $("progress").textContent = "That vote wasn't saved. Check that the terminal command is still running, then vote again."; }
+  busy = false; buttons.forEach(b => b.disabled = false);
+}
+buttons.forEach(b => b.onclick = () => vote(b.dataset.vote));
+onkeydown = e => { if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && "1234".includes(e.key)) vote(buttons[e.key - 1].dataset.vote); };
+fetch("/pairs").then(r => r.json()).then(p => { pairs = p; show(); }, () => { $("progress").textContent = "Can't load the answers. Check the terminal, then reload."; });
+</script>
+</body>
+</html>
