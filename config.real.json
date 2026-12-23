@@ -8,10 +8,39 @@
   "cache_ttl_seconds": 300,
   "breaker_cooldown_seconds": 15,
   "providers": {
-    "qwen-local": {"base_url": "${OLLAMA_URL:-http://localhost:11434/v1}", "model": "${OLLAMA_MODEL}",
+    "qwen-small": {"label": "Qwen 3.5 4B", "base_url": "${OLLAMA_URL:-http://localhost:11434/v1}", "model": "${OLLAMA_SMALL_MODEL:-qwen3.5:4b}",
+                   "price_in": 0, "price_out": 0, "timeout": 60, "max_output_tokens": 1024, "max_input_tokens": 6000,
+                   "defaults": {"reasoning_effort": "none"}},
+    "qwen-medium": {"label": "Qwen 3.5 9B", "base_url": "${OLLAMA_URL:-http://localhost:11434/v1}", "model": "${OLLAMA_MEDIUM_MODEL:-qwen3.5:9b}",
+                    "price_in": 0, "price_out": 0, "timeout": 120, "max_output_tokens": 2048, "max_input_tokens": 6000,
+                    "defaults": {"reasoning_effort": "none"}},
+    "qwen-local": {"label": "Qwen 3.8 27B", "base_url": "${OLLAMA_URL:-http://localhost:11434/v1}", "model": "${OLLAMA_MODEL}",
                    "price_in": 0, "price_out": 0, "timeout": 120, "max_output_tokens": 4096},
-    "claude": {"base_url": "https://api.anthropic.com/v1", "model": "claude-sonnet-5-6", "api_key_env": "ANTHROPIC_API_KEY",
-               "price_in": 2.0, "price_out": 10.0, "timeout": 60, "max_output_tokens": 4096}
+    "claude-haiku": {"label": "Claude Haiku 5.5", "base_url": "https://api.anthropic.com/v1", "model": "claude-haiku-5-5", "api_key_env": "ANTHROPIC_API_KEY",
+                     "price_in": 0.1, "price_out": 0.5, "timeout": 60, "max_output_tokens": 4096, "max_input_tokens": 100000,
+                     "drop": ["temperature", "top_p"]},
+    "gpt-luna": {"label": "GPT-6 Luna", "base_url": "https://api.openai.com/v1", "model": "gpt-6-luna", "api_key_env": "OPENAI_API_KEY",
+                 "price_in": 0.1, "price_out": 0.5, "timeout": 60, "max_output_tokens": 4096, "max_input_tokens": 200000,
+                 "drop": ["temperature", "top_p"], "defaults": {"reasoning_effort": "low"}, "max_tokens_name": "max_completion_tokens"},
+    "gemini-lite": {"label": "Gemini 3.1 Flash-Lite", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "model": "gemini-3.1-flash-lite",
+                    "api_key_env": "GEMINI_API_KEY", "price_in": 0.25, "price_out": 1.5, "timeout": 60, "max_output_tokens": 4096},
+    "claude": {"label": "Claude Sonnet 5.6", "base_url": "https://api.anthropic.com/v1", "model": "claude-sonnet-5-6", "api_key_env": "ANTHROPIC_API_KEY",
+               "price_in": 2.0, "price_out": 10.0, "timeout": 60, "max_output_tokens": 4096,
+               "drop": ["temperature", "top_p"]}
   },
-  "routes": {"local-first": ["qwen-local", "claude"], "claude-first": ["claude", "qwen-local"], "local-only": ["qwen-local"]}
+  "routes": {"local-first": ["qwen-local", "claude"], "claude-first": ["claude", "qwen-local"], "local-only": ["qwen-local"]},
+  "auto": {
+    "default": "general",
+    "classifier": "qwen-small",
+    "classifier_timeout": 3,
+    "long_tokens": 6000,
+    "types": {
+      "quick": {"label": "Quick answer", "chain": ["qwen-small", "claude-haiku", "gpt-luna", "gemini-lite"]},
+      "writing": {"label": "Writing", "chain": ["qwen-medium", "claude-haiku", "gpt-luna", "gemini-lite"]},
+      "general": {"label": "Explanation", "chain": ["claude-haiku", "gpt-luna", "gemini-lite", "qwen-medium"]},
+      "code": {"label": "Code", "chain": ["claude-haiku", "gpt-luna", "claude", "qwen-local"]},
+      "reasoning": {"label": "Reasoning", "chain": ["claude", "gpt-luna", "claude-haiku", "qwen-local"]},
+      "long": {"label": "Long text", "chain": ["claude-haiku", "gpt-luna", "gemini-lite", "claude"]}
+    }
+  }
 }

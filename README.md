@@ -1,28 +1,45 @@
 # LLM gateway
 
-One OpenAI-style endpoint in front of several AI models, local or hosted. If one fails, requests move to the next.
+One OpenAI-style endpoint, and a chat page, in front of several AI models, local or hosted. Each question goes to the
+cheapest model that suits it. If one fails, requests move to the next.
 Each customer has a daily spending limit that holds even when several gateways run at once.
 
 ```
-app -> gateway A or B -> Qwen (local, free) -> Claude (hosted, paid)
-             |
-           Redis: spending, rate limits, cache, metrics
+chat page or app -> gateway A or B -> what type of question? -> cheapest suitable model -> backups
+                          |
+                        Redis: spending, rate limits, cache, metrics
 ```
+
+| Type of question | First choice | Backups, in order |
+|---|---|---|
+| Quick answer | Qwen 3.5 4B (local) | Claude Haiku 5.5, GPT-6 Luna, Gemini 3.1 Flash-Lite |
+| Writing | Qwen 3.5 9B (local) | Claude Haiku 5.5, GPT-6 Luna, Gemini 3.1 Flash-Lite |
+| Explanation, or unsure | Claude Haiku 5.5 | GPT-6 Luna, Gemini 3.1 Flash-Lite, Qwen 3.5 9B |
+| Code | Claude Haiku 5.5 | GPT-6 Luna, Claude Sonnet 5.6, Qwen 3.8 27B (local) |
+| Reasoning | Claude Sonnet 5.6 | GPT-6 Luna, Claude Haiku 5.5, Qwen 3.8 27B (local) |
+| Long text | Claude Haiku 5.5 | GPT-6 Luna, Gemini 3.1 Flash-Lite, Claude Sonnet 5.6 |
+
+Change these in the `auto` section of `config.real.json`.
 
 ## Run it with real models
 
 Needs Docker and [Ollama](https://ollama.com). Copy `gateway.env.example` to `gateway.env`, fill it in, then:
 
 ```
+ollama pull qwen3.5:4b
+ollama pull qwen3.5:9b
 docker compose up --build -d
 python failover_test.py          # stop Ollama while this runs
 docker compose down
 ```
 
-The gateways are at http://localhost:8000 and http://localhost:8001. Open either in a browser for the dashboard.
+The gateways are at http://localhost:8000 and http://localhost:8001. Add `/chat` for the chat page, or open the address
+alone for the dashboard. The OpenAI and Gemini keys are optional, and models without a key are left out.
 They only accept connections from this computer.
 
-Any OpenAI-style client works. On Windows, use `127.0.0.1` rather than `localhost` in client settings to avoid a delay. Use a route as the model name: `local-first`, `claude-first` or `local-only`.
+Any OpenAI-style client works. On Windows, use `127.0.0.1` rather than `localhost` in client settings to avoid a delay. The model name can be `auto`, a route
+(`local-first`, `claude-first`, `local-only`) or one model from the config, such as `claude-haiku`, which has no backup.
+With `auto`, the `X-Question-Type` and `X-Routed-By` response headers say what was decided and how.
 `max_tokens` is capped at 4,096, and `X-Gateway-Cache: on` reuses the reply to an identical request.
 
 ## Run it without Docker or keys
@@ -31,10 +48,35 @@ Any OpenAI-style client works. On Windows, use `127.0.0.1` rather than `localhos
 pip install -e ".[dev]"
 pytest
 python loadtest.py
+python route_eval.py --misses              # how often the router picks the right type
 uvicorn --factory gateway.app:from_env     # mock models, key: dev-key, admin key: dev-admin
 ```
 
 ## Results
+
+**Routing.** 85 labelled questions: 35 used while writing the rules, and 50 held out and scored afterwards.
+
+| 50 held-out questions | Rules only | Rules, then Qwen 3.5 4B |
+|---|---|---|
+| Matched by a rule | 28 of 28 | 28 of 28 |
+| Not matched by a rule | 10 of 22 (sent to the default) | 19 of 22 (sorted by the model) |
+| All | 38 of 50 | **47 of 50** |
+| Estimated cost per 1,000 questions | $0.62 | $1.11 |
+
+Sending everything to Sonnet would cost an estimated $5.60, so routing saves about 80%. The estimates assume 300 tokens in and
+500 out per question. Better routing costs more than rules alone because it stops sending reasoning questions to a cheaper model.
+
+All three misses were sent to Writing, which uses a local model. The one that matters is a request to plan a warehouse
+migration, which should have gone to Sonnet. With only 50 questions, the true accuracy could be anywhere from about 84% to 98%.
+
+Repeat it with Ollama running:
+
+```
+docker compose run --rm gateway-a python route_eval.py --misses --classifier http://host.docker.internal:11434/v1
+```
+
+AI wrote both the questions and the rules, so real questions will probably score lower. This measures the choice of
+type, not the quality of the answers.
 
 Load test: 1,000 requests, 10 at a time, one gateway, in-memory state. Mock models take 50 ms (small) and 200 ms (large).
 
@@ -75,6 +117,12 @@ decisions stayed correct. Across every real-model run that day, 42 Claude calls 
 
 ## Design decisions
 
+- **Rules first, then a small model.** Rules are free and instant, and they stay quiet when unsure. Only unclear questions wait
+  for the local model, for 3 seconds at most. If it can't decide, the question goes to a cheap hosted model, not the weakest one.
+- **Follow-ups keep their topic.** "Make it shorter" goes where the question before it went.
+- **Two small models, not one.** By download size (3.4 and 6.6 GB) they should fit together on a 16 GB graphics card. The 27B
+  model doesn't, so it's a last resort in automatic routing and swapping is rare.
+- **Local models refuse long prompts.** Ollama can silently cut off text that doesn't fit, so long chats go to hosted models.
 - **Reserve, then settle.** The most a call could cost is set aside first and corrected afterwards. Checking the total
   only after each call would let simultaneous requests overspend.
 - **Redis scripts make each check atomic.** In a test, two gateways making 50 simultaneous requests stopped exactly at the limit.
@@ -87,6 +135,10 @@ decisions stayed correct. Across every real-model run that day, 42 Claude calls 
 
 ## Limitations
 
+- Stopping a reply on a paid model keeps the whole reserved amount, because the final usage never arrives.
+- At the daily limit, long text gets a 402, because no free model on that route could read all of it.
+- Google may use prompts sent with a free Gemini key to improve its products. Leave that key out for private text.
+- OpenAI and Gemini have only been tested with stand-ins so far. The Claude and Qwen models have all answered real requests.
 - The limit is strong, not absolute. Prompt size is estimated before the call, so unusual text could go slightly over.
 - Prices are typed into the config. Check them against the provider's price list.
 - Keys are held in the config rather than a secrets manager, and there's no HTTPS. Add both before exposing this to a network.

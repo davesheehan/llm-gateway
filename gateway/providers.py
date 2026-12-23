@@ -54,6 +54,13 @@ class OpenAICompatible:
         self.client = httpx.AsyncClient(base_url=cfg["base_url"].rstrip("/") + "/", timeout=httpx.Timeout(cfg.get("timeout", 60), connect=5),
                                         headers={"Authorization": f"Bearer {key}"} if key else {})
 
+    def _body(self, body):
+        """Fit the request to this provider: some reject settings that others need."""
+        body = {**self.cfg.get("defaults", {}), **{k: v for k, v in body.items() if k not in self.cfg.get("drop", [])}, "model": self.cfg["model"]}
+        if self.cfg.get("max_tokens_name") and "max_tokens" in body:
+            body[self.cfg["max_tokens_name"]] = body.pop("max_tokens")
+        return body
+
     @staticmethod
     def _check(r):
         if r.status_code >= 400:
@@ -63,7 +70,7 @@ class OpenAICompatible:
 
     async def complete(self, body):
         try:
-            r = await self.client.post("chat/completions", json={**body, "model": self.cfg["model"]})
+            r = await self.client.post("chat/completions", json=self._body(body))
             self._check(r)
             return r.json()
         except (httpx.HTTPError, ValueError) as e:
@@ -73,7 +80,7 @@ class OpenAICompatible:
         await self.client.aclose()
 
     async def stream(self, body):
-        body = {**body, "model": self.cfg["model"], "stream": True, "stream_options": {"include_usage": True}}
+        body = {**self._body(body), "stream": True, "stream_options": {"include_usage": True}}
         try:
             async with self.client.stream("POST", "chat/completions", json=body) as r:
                 self._check(r)

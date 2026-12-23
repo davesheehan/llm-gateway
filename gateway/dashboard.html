@@ -18,6 +18,7 @@
 </head>
 <body>
 <h1>LLM gateway</h1>
+<p><a href="/chat">Open the chat</a></p>
 <form id="login"><label>Admin key <input id="key" type="password" autocomplete="off"></label> <button>Connect</button></form>
 <p id="status" role="status">Enter the admin key to see live figures.</p>
 <main id="main" hidden>
@@ -25,6 +26,8 @@
   <table><thead><tr><th>Provider</th><th>Succeeded</th><th>Failed</th><th>Skipped (breaker)</th><th>Blocked by budget</th></tr></thead><tbody id="providers"></tbody></table>
   <h2>Spending today (UTC)</h2>
   <table><thead><tr><th>Customer</th><th>Spent</th><th>Daily limit</th></tr></thead><tbody id="spend"></tbody></table>
+  <h2>Automatic routing</h2>
+  <table><thead><tr><th>Type of question</th><th>Asked</th></tr></thead><tbody id="types"></tbody></table>
   <h2>Requests</h2>
   <table><tbody id="requests"></tbody></table>
 </main>
@@ -46,9 +49,10 @@ async function refresh() {
     if (r.status === 401) { clearInterval(timer); $("main").hidden = true; $("status").textContent = "That admin key isn't right."; return; }
     if (!r.ok) throw new Error((await r.json()).detail);
     const m = await r.json(), c = m.counts, names = new Set();
-    for (const k in c) if (k.includes(".")) names.add(k.slice(k.indexOf(".") + 1));
+    for (const k in c) if (k.includes(".") && !k.startsWith("type.")) names.add(k.slice(k.indexOf(".") + 1));
     fill("providers", [...names].sort().map(n => [n, c["ok." + n] || 0, (c["error." + n] || 0) + (c["stream_broken." + n] || 0), c["skipped." + n] || 0, c["over_budget." + n] || 0]));
     fill("spend", Object.entries(m.daily_budget).map(([t, limit]) => [t, usd(m.spent_today[t] || 0), usd(limit)]));
+    fill("types", Object.entries(c).filter(([k]) => k.startsWith("type.")).sort((a, b) => b[1] - a[1]).map(([k, n]) => [k.slice(5), n]));
     fill("requests", [["Median response time", ms(m.latency_ms.p50)], ["95th percentile", ms(m.latency_ms.p95)], ["Served from cache", c.cache_hit || 0], ["Rate limited", c.rate_limited || 0]]);
     $("status").textContent = m.breakers_open.length ? "Paused after repeated failures on this gateway: " + m.breakers_open.join(", ") : "All providers are accepting requests.";
     $("status").className = m.breakers_open.length ? "warn" : "";

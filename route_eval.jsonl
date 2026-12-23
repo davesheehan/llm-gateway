@@ -1,0 +1,85 @@
+{"split": "dev", "type": "quick", "question": "hi there"}
+{"split": "dev", "type": "quick", "question": "What's the capital of Australia?"}
+{"split": "dev", "type": "quick", "question": "How many ounces in a pound?"}
+{"split": "dev", "type": "quick", "question": "When did the Titanic sink?"}
+{"split": "dev", "type": "quick", "question": "define ubiquitous"}
+{"split": "dev", "type": "quick", "question": "thanks, that helped"}
+{"split": "dev", "type": "quick", "question": "Who painted Guernica?"}
+{"split": "dev", "type": "writing", "question": "Rewrite this so it sounds friendlier: we cannot process your order."}
+{"split": "dev", "type": "writing", "question": "Summarise the paragraph below in one sentence. The meeting ran over because..."}
+{"split": "dev", "type": "writing", "question": "Translate 'where is the station' into Spanish"}
+{"split": "dev", "type": "writing", "question": "Write a birthday message for my boss"}
+{"split": "dev", "type": "writing", "question": "Draft an email asking for a refund"}
+{"split": "dev", "type": "writing", "question": "Give me five names for a coffee shop"}
+{"split": "dev", "type": "writing", "question": "Proofread this: Their going to the shop tomorow"}
+{"split": "dev", "type": "general", "question": "Why do cats purr?"}
+{"split": "dev", "type": "general", "question": "Explain how a heat pump works"}
+{"split": "dev", "type": "general", "question": "What are the pros and cons of electric cars?"}
+{"split": "dev", "type": "general", "question": "How does inflation affect mortgage rates?"}
+{"split": "dev", "type": "general", "question": "What should I look for when buying a used bike?"}
+{"split": "dev", "type": "general", "question": "Tell me about the causes of the French Revolution"}
+{"split": "dev", "type": "general", "question": "How do vaccines get approved in Europe?"}
+{"split": "dev", "type": "code", "question": "Write a Python function that removes duplicates from a list"}
+{"split": "dev", "type": "code", "question": "Why am I getting TypeError: 'NoneType' object is not subscriptable?"}
+{"split": "dev", "type": "code", "question": "Convert this SQL query to use a join"}
+{"split": "dev", "type": "code", "question": "What does git rebase do?"}
+{"split": "dev", "type": "code", "question": "How do I centre a div in CSS?"}
+{"split": "dev", "type": "code", "question": "Fix this: for i in range(10) print(i)"}
+{"split": "dev", "type": "code", "question": "Write a regex that matches UK postcodes"}
+{"split": "dev", "type": "reasoning", "question": "A train leaves at 3pm at 60 mph and another at 4pm at 80 mph. When does the second catch up?"}
+{"split": "dev", "type": "reasoning", "question": "Prove that the square root of 2 is irrational"}
+{"split": "dev", "type": "reasoning", "question": "Three boxes are all labelled wrongly. How do I work out which is which with one pick?"}
+{"split": "dev", "type": "reasoning", "question": "What is the probability of rolling at least one six in four throws?"}
+{"split": "dev", "type": "reasoning", "question": "Solve 3x^2 - 5x + 2 = 0 step by step"}
+{"split": "dev", "type": "reasoning", "question": "I have a budget of 2000 euro, 5 days and 3 cities. Work out the best order to visit them given these prices"}
+{"split": "dev", "type": "reasoning", "question": "Should we build or buy our billing system? Weigh up the trade-offs for a team of 6 with a 3 month deadline"}
+{"split": "test", "type": "quick", "question": "good morning"}
+{"split": "test", "type": "quick", "question": "What year did the Berlin Wall fall?"}
+{"split": "test", "type": "quick", "question": "What's the boiling point of ethanol?"}
+{"split": "test", "type": "quick", "question": "who wrote Middlemarch"}
+{"split": "test", "type": "quick", "question": "How many days are there in March?"}
+{"split": "test", "type": "quick", "question": "What does 'ephemeral' mean?"}
+{"split": "test", "type": "quick", "question": "convert 5 miles to km"}
+{"split": "test", "type": "quick", "question": "ok great, cheers"}
+{"split": "test", "type": "quick", "question": "Which planet is the largest?"}
+{"split": "test", "type": "quick", "question": "What is the currency of Japan?"}
+{"split": "test", "type": "writing", "question": "Can you make this paragraph shorter? Our team has been working hard on..."}
+{"split": "test", "type": "writing", "question": "Turn these notes into a polite message to my landlord"}
+{"split": "test", "type": "writing", "question": "Write a short poem about autumn"}
+{"split": "test", "type": "writing", "question": "Put this into French: the invoice is attached"}
+{"split": "test", "type": "writing", "question": "I need a LinkedIn post about my new job"}
+{"split": "test", "type": "writing", "question": "Suggest a catchier title for my blog post on gardening"}
+{"split": "test", "type": "writing", "question": "Summarize this article for me: The council voted on Tuesday..."}
+{"split": "test", "type": "writing", "question": "Help me word a text cancelling dinner tonight"}
+{"split": "test", "type": "writing", "question": "Fix the grammar: me and him was late"}
+{"split": "test", "type": "writing", "question": "Compose a cover letter for a warehouse job"}
+{"split": "test", "type": "general", "question": "Why is the sky blue?"}
+{"split": "test", "type": "general", "question": "How do noise cancelling headphones work?"}
+{"split": "test", "type": "general", "question": "What's the difference between a virus and a bacterium?"}
+{"split": "test", "type": "general", "question": "What are some good ways to learn the guitar as an adult?"}
+{"split": "test", "type": "general", "question": "How did the Roman Empire fall?"}
+{"split": "test", "type": "general", "question": "Is it better to run in the morning or the evening?"}
+{"split": "test", "type": "general", "question": "Explain blockchain like I'm twelve"}
+{"split": "test", "type": "general", "question": "What do I need to know before adopting a dog?"}
+{"split": "test", "type": "general", "question": "How is olive oil made?"}
+{"split": "test", "type": "general", "question": "Describe how elections work in Ireland"}
+{"split": "test", "type": "code", "question": "My React component re-renders in an infinite loop, what's wrong?"}
+{"split": "test", "type": "code", "question": "How do I read a CSV into pandas and drop empty rows?"}
+{"split": "test", "type": "code", "question": "Write a bash script that backs up a folder every night"}
+{"split": "test", "type": "code", "question": "Explain what this does: const f = a => a.map(x => x * 2)"}
+{"split": "test", "type": "code", "question": "What's the difference between a list and a tuple?"}
+{"split": "test", "type": "code", "question": "docker compose says port is already allocated"}
+{"split": "test", "type": "code", "question": "Write unit tests for my login endpoint"}
+{"split": "test", "type": "code", "question": "How can I speed up a slow Postgres query?"}
+{"split": "test", "type": "code", "question": "Refactor this class to use dependency injection"}
+{"split": "test", "type": "code", "question": "Segmentation fault (core dumped) when I free the pointer twice"}
+{"split": "test", "type": "reasoning", "question": "If 5 machines make 5 widgets in 5 minutes, how long do 100 machines take to make 100 widgets?"}
+{"split": "test", "type": "reasoning", "question": "Find the derivative of x^3 * ln(x)"}
+{"split": "test", "type": "reasoning", "question": "Alice is older than Bob, Carol is younger than Bob. Who is the youngest?"}
+{"split": "test", "type": "reasoning", "question": "I flip a coin 10 times and get 8 heads. How likely is that if the coin is fair?"}
+{"split": "test", "type": "reasoning", "question": "Schedule 4 people across 7 night shifts so nobody works two in a row"}
+{"split": "test", "type": "reasoning", "question": "Is this argument valid? All birds fly. Penguins are birds. So penguins fly."}
+{"split": "test", "type": "reasoning", "question": "Which loan is cheaper: 5% over 3 years or 4% over 5 years on 10,000 euro?"}
+{"split": "test", "type": "reasoning", "question": "A bat and a ball cost 1.10 in total. The bat costs 1 more than the ball. What does the ball cost?"}
+{"split": "test", "type": "reasoning", "question": "How many ways can 6 people sit around a round table?"}
+{"split": "test", "type": "reasoning", "question": "Plan a phased migration from our old warehouse system with no downtime and identify the main risks"}

@@ -6,8 +6,20 @@
   "burst": 10,
   "cache_ttl_seconds": 300,
   "providers": {
-    "small": {"base_url": "mock", "model": "mock-small", "price_in": 0.1, "price_out": 0.4, "latency": 0.05},
-    "large": {"base_url": "mock", "model": "mock-large", "price_in": 2.0, "price_out": 8.0, "latency": 0.2}
+    "free": {"label": "Mock free", "base_url": "mock", "model": "mock-free", "price_in": 0, "price_out": 0, "latency": 0.05},
+    "small": {"label": "Mock small", "base_url": "mock", "model": "mock-small", "price_in": 0.1, "price_out": 0.4, "latency": 0.05},
+    "large": {"label": "Mock large", "base_url": "mock", "model": "mock-large", "price_in": 2.0, "price_out": 8.0, "latency": 0.2}
   },
-  "routes": {"cheap": ["small", "large"], "best": ["large", "small"]}
+  "routes": {"cheap": ["small", "large"], "best": ["large", "small"]},
+  "auto": {
+    "default": "general",
+    "types": {
+      "quick": {"label": "Quick answer", "chain": ["free", "small"]},
+      "writing": {"label": "Writing", "chain": ["free", "small"]},
+      "general": {"label": "Explanation", "chain": ["small", "free"]},
+      "code": {"label": "Code", "chain": ["small", "large"]},
+      "reasoning": {"label": "Reasoning", "chain": ["large", "small"]},
+      "long": {"label": "Long text", "chain": ["small", "large"]}
+    }
+  }
 }
