@@ -23,6 +23,35 @@ services:
   gateway-b:
     <<: *gateway
     ports: ["127.0.0.1:8001:8000"]
+  quality:  # only runs when asked: docker compose run --rm quality collect
+    build: .
+    profiles: ["eval"]
+    env_file: gateway.env
+    entrypoint: ["python", "quality_eval.py", "--url", "http://gateway-a:8000"]
+    volumes: ["./runs:/app/runs"]
+    ports: ["127.0.0.1:8010:8010"]
+    depends_on: [gateway-a]
+  model-eval:  # docker compose run --rm model-eval plan
+    build: .
+    profiles: ["eval"]
+    env_file: gateway.env
+    entrypoint: ["python", "model_eval.py", "--url", "http://gateway-a:8000"]
+    volumes: ["./runs:/app/runs"]
+    ports: ["127.0.0.1:8011:8011"]
+    depends_on: [gateway-a]
+  model-check:  # runs code written by models, so it gets no network, no keys and few resources
+    build: .
+    profiles: ["eval"]
+    entrypoint: ["python", "model_eval.py", "check"]
+    environment: {MODEL_EVAL_SANDBOX: "1"}
+    network_mode: none
+    volumes: ["./runs:/app/runs"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 512m
 
 volumes:
   redis-data:

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark answers</title>
+<style>
+  :root { color-scheme: light dark; --page: #fff; --panel: #eef2f6; --ink: #14233c; --soft: #52617a; --rule: #cbd4df; --focus: #1c62c4; }
+  @media (prefers-color-scheme: dark) { :root { --page: #131c2b; --panel: #1b2739; --ink: #e8edf5; --soft: #a3b1c6; --rule: #35445c; --focus: #6ba6ff; } }
+  * { box-sizing: border-box; } [hidden] { display: none !important; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.55 Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif; }
+  header, main { padding: 1rem 1.5rem; max-width: 90rem; margin: auto; }
+  main { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; align-items: start; padding-top: 0; }
+  h1 { font-size: 1.15rem; line-height: 1.45; margin: .25rem 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 14rem; overflow: auto; }
+  h2 { font-size: 1rem; margin: 0 0 .4rem; } p { margin: .25rem 0; color: var(--soft); white-space: pre-wrap; }
+  .text { background: var(--panel); padding: 1rem; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  form { position: sticky; top: 1rem; } fieldset { border: 0; border-top: 1px solid var(--rule); margin: 0; padding: .6rem 0; }
+  legend { float: left; width: 100%; } label { display: inline-block; clear: both; margin-right: 1.25rem; padding: .25rem 0; cursor: pointer; }
+  button { font: inherit; font-weight: 600; color: var(--ink); background: var(--panel); border: 1px solid var(--soft); border-radius: 4px; padding: .6rem 1rem; cursor: pointer; }
+  button:disabled { opacity: .5; } :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  @media (max-width: 55rem) { main { grid-template-columns: 1fr; } form { position: static; } }
+</style>
+</head>
+<body>
+<header>
+  <p id="progress" role="status">Loading…</p>
+  <h1 id="question"></h1>
+  <p id="reference"></p>
+</header>
+<main id="work" hidden>
+  <section><h2>Answer</h2><div class="text" id="answer"></div></section>
+  <form id="form"><h2>Does the answer meet each one?</h2><div id="criteria"></div><button>Save and show next</button></form>
+</main>
+<script>
+const $ = id => document.getElementById(id), make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+let all = [], now = null;
+function show() {
+  now = all.find(a => !a.done); const done = all.filter(a => a.done).length;
+  $("work").hidden = !now;
+  if (!now) { $("progress").textContent = `All ${all.length} answers marked.`; $("question").textContent = "Finished. Press Ctrl+C in the terminal, then run the report."; $("reference").textContent = ""; return; }
+  $("progress").textContent = `Answer ${done + 1} of ${all.length}`;
+  $("question").textContent = now.question; $("answer").textContent = now.answer;
+  $("reference").textContent = [now.document && `The question came with model_eval_docs/${now.document}`, now.reference && `Reference answer: ${now.reference}`].filter(Boolean).join("\n");
+  $("criteria").replaceChildren(...now.criteria.map(([text, required], i) => make("fieldset", {}, make("legend", { textContent: text + (required ? "" : " (desirable)") }),
+    ...["Yes", "No"].map(v => make("label", {}, make("input", { type: "radio", name: "c" + i, value: v, required: true }), " " + v)))));
+  scrollTo(0, 0);
+}
+$("form").onsubmit = async e => {
+  e.preventDefault(); const button = e.target.querySelector("button"); button.disabled = true;
+  const form = new FormData(e.target), marks = now.criteria.map((_, i) => form.get("c" + i) === "Yes");
+  try {
+    const r = await fetch("/mark", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: now.id, marks }) });
+    if (!r.ok) throw new Error();
+    now.done = true; show();
+  } catch { $("progress").textContent = "Those marks weren't saved. Check that the terminal command is still running, then save again."; }
+  button.disabled = false;
+};
+fetch("/answers").then(r => r.json()).then(a => { all = a; show(); }, () => { $("progress").textContent = "Can't load the answers. Check the terminal, then reload."; });
+</script>
+</body>
+</html>

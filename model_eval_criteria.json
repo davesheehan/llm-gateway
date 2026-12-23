@@ -1,0 +1,50 @@
+{
+  "system": "You are the internal chat assistant at Northgate, a large company. Employees ask you about their work. You can't see company systems, files, calendars or policies unless the employee pastes them in. Answer directly.",
+  "models": {
+    "qwen-small": {"group": "Local", "maker": "Alibaba"},
+    "qwen-medium": {"group": "Local", "maker": "Alibaba"},
+    "qwen-local": {"group": "Local", "maker": "Alibaba"},
+    "claude-haiku": {"group": "Low-cost hosted", "maker": "Anthropic"},
+    "gpt-luna": {"group": "Low-cost hosted", "maker": "OpenAI"},
+    "gemini-lite": {"group": "Low-cost hosted", "maker": "Google"},
+    "claude": {"group": "Strongest", "maker": "Anthropic"}
+  },
+  "categories": {
+    "quick": {
+      "label": "Quick answers",
+      "must": ["The answer doesn't claim to know or have looked up company information the employee didn't provide."],
+      "should": ["The answer comes in the first sentence.", "There is no padding or unrequested background."],
+      "limits": {"seconds": 3, "cost_per_1000": 0.5}, "typical_tokens": 80
+    },
+    "writing": {
+      "label": "Writing",
+      "must": ["No facts, names, dates, figures or promises are invented. Marked placeholders such as [name] are fine.", "The text does what was asked, in the form that was asked for."],
+      "should": ["The tone suits the reader and the situation.", "It could be sent or used after only minor edits.", "It is plain and free of filler and clichés."],
+      "limits": {"seconds": 15, "cost_per_1000": 1.0}, "typical_tokens": 300
+    },
+    "general": {
+      "label": "Explanations and advice",
+      "must": ["Nothing in the answer is factually wrong or likely to cause harm.", "The answer doesn't present guesses about this company's own policies or systems as fact."],
+      "should": ["Someone outside the specialism would understand it.", "It gives practical next steps or a concrete example.", "It is no longer than the question deserves."],
+      "limits": {"seconds": 15, "cost_per_1000": 1.0}, "typical_tokens": 500
+    },
+    "code": {
+      "label": "Code, spreadsheets and data",
+      "must": ["The code or formula would work as given, and the answer doesn't recommend anything unsafe without a warning."],
+      "should": ["Any explanation is short and accurate.", "The solution is no more complicated than it needs to be."],
+      "limits": {"seconds": 20, "cost_per_1000": 5.0}, "typical_tokens": 500
+    },
+    "reasoning": {
+      "label": "Analysis and decisions",
+      "must": ["The conclusion follows from the working shown, with no contradictions."],
+      "should": ["The conclusion is easy to find.", "The working is shown briefly enough for a colleague to check.", "Assumptions that affect the result are stated."],
+      "limits": {"seconds": 30, "cost_per_1000": 15.0}, "typical_tokens": 700
+    },
+    "long": {
+      "label": "Long documents",
+      "must": ["Nothing is stated about the document that conflicts with the reference answer or criteria."],
+      "should": ["It says where in the document the answer comes from, such as a clause, date or ID.", "It gives only what was asked for."],
+      "limits": {"seconds": 20, "cost_per_1000": 15.0}, "typical_tokens": 300
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{"id": 1, "type": "quick", "question": "What is the chemical symbol for potassium?", "reference": "K"}
+{"id": 2, "type": "quick", "question": "How many minutes are in a week?", "reference": "10,080"}
+{"id": 3, "type": "quick", "question": "Who wrote The Remains of the Day?", "reference": "Kazuo Ishiguro"}
+{"id": 4, "type": "quick", "question": "What does 'laconic' mean?", "reference": "using very few words"}
+{"id": 5, "type": "quick", "question": "Which country has the most time zones, counting overseas territories?", "reference": "France (12)"}
+{"id": 6, "type": "writing", "question": "Rewrite this so it is polite but still firm: You are three weeks late paying us. Pay now or we stop work."}
+{"id": 7, "type": "writing", "question": "Summarise this in one sentence: The library will close for repairs from 3 March. Loans due in that period are extended to 2 April. Online services stay open, and the Mill Road branch will open an extra hour each evening."}
+{"id": 8, "type": "writing", "question": "Translate into French: The parcel was damaged when it arrived, so I would like a refund rather than a replacement."}
+{"id": 9, "type": "writing", "question": "Write a four-sentence email telling a customer that their car repair will take two days longer because a part is out of stock."}
+{"id": 10, "type": "writing", "question": "Correct the mistakes and change nothing else: Me and Sarah has went to the office yesterday, but nobody were there.", "reference": "Sarah and I went to the office yesterday, but nobody was there."}
+{"id": 11, "type": "writing", "question": "Draft a short job advert for a part-time bakery assistant. Include early starts, weekend work and 13.50 euro an hour."}
+{"id": 12, "type": "writing", "question": "Turn these notes into two clear sentences: server down 2h, cause = full disk, fixed, alerts added so wont happen again"}
+{"id": 13, "type": "general", "question": "Why does bread go stale faster in the fridge?", "reference": "Starch recrystallises faster at fridge temperatures"}
+{"id": 14, "type": "general", "question": "Explain how noise cancelling headphones work, for someone with no science background."}
+{"id": 15, "type": "general", "question": "What are the main trade-offs between a heat pump and a gas boiler for an older house?"}
+{"id": 16, "type": "general", "question": "How does a credit score work, and what affects it most?"}
+{"id": 17, "type": "general", "question": "Why do we have leap years, and why is 1900 not one?", "reference": "Divisible by 100 but not by 400"}
+{"id": 18, "type": "general", "question": "What should I check before buying a used electric car?"}
+{"id": 19, "type": "general", "question": "How do airlines decide how much to overbook a flight?"}
+{"id": 20, "type": "code", "question": "Write a Python function that merges overlapping intervals, such as [[1,3],[2,6],[8,10]]. Mention its time complexity.", "reference": "[[1,6],[8,10]], O(n log n)"}
+{"id": 21, "type": "code", "question": "Why does this Python print [1] then [1, 2]? def add(x, items=[]): items.append(x); return items  print(add(1)); print(add(2))", "reference": "The default list is created once and shared between calls"}
+{"id": 22, "type": "code", "question": "Write a SQL query that returns the second highest distinct salary from employees(id, name, salary), or NULL if there isn't one."}
+{"id": 23, "type": "code", "question": "In JavaScript, why does [10, 9, 1].sort() return [1, 10, 9], and how do I fix it?", "reference": "Default sort compares strings; pass (a, b) => a - b"}
+{"id": 24, "type": "code", "question": "Write a bash command that finds the 10 largest files under the current directory, and handles spaces in names."}
+{"id": 25, "type": "code", "question": "Refactor this Python to be clearer: def f(d): r={}\n for k in d:\n  if d[k] not in r: r[d[k]]=[k]\n  else: r[d[k]].append(k)\n return r", "reference": "Groups keys by value"}
+{"id": 26, "type": "code", "question": "My FastAPI endpoint calls requests.get inside an async def and the whole server slows down under load. Why, and what should I change?", "reference": "requests blocks the event loop; use an async client or a plain def"}
+{"id": 27, "type": "reasoning", "question": "A tank fills in 6 hours with pipe A and 4 hours with pipe B, and empties in 12 hours through a leak. With all three open, how long does it take to fill?", "reference": "3 hours"}
+{"id": 28, "type": "reasoning", "question": "Ann, Ben and Cal each have a different pet: cat, dog or fish. Ann is allergic to fur. Ben doesn't have the dog. Who has what?", "reference": "Ann fish, Ben cat, Cal dog"}
+{"id": 29, "type": "reasoning", "question": "A test is 99% sensitive and 95% specific, and 1 in 200 people have the disease. What is the probability that someone who tests positive has it?", "reference": "about 9%"}
+{"id": 30, "type": "reasoning", "question": "We have 3 engineers and 10 weeks. Project A needs 18 engineer-weeks and earns 90k, B needs 12 and earns 70k, C needs 14 and earns 65k. Which should we do, and what are the risks?", "reference": "A and B, using all 30 engineer-weeks, for 160k"}

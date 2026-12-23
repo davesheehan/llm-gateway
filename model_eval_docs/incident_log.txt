@@ -1,0 +1,135 @@
+NORTHGATE IT INCIDENT LOG, 5 JANUARY 2026 ONWARDS
+ID | Date | System | Site | Severity | Minutes down | Cause | Fixed by
+INC-4101 | Mon 05 Jan 2026 | File share | Austin | Sev 4 | 203 min | supplier outage | T. Brandt
+INC-4102 | Wed 07 Jan 2026 | Warehouse | Leeds | Sev 4 | 125 min | full disk | S. Okafor
+INC-4103 | Wed 07 Jan 2026 | File share | Munich | Sev 2 | 141 min | configuration error | A. Iyer
+INC-4104 | Fri 09 Jan 2026 | Payroll | Austin | Sev 4 | 119 min | full disk | T. Brandt
+INC-4105 | Sun 11 Jan 2026 | Email | Austin | Sev 1 | 139 min | change without testing | R. Doyle
+INC-4106 | Mon 12 Jan 2026 | Warehouse | Austin | Sev 1 | 122 min | hardware fault | T. Brandt
+INC-4107 | Tue 13 Jan 2026 | Warehouse | Munich | Sev 3 | 173 min | change without testing | A. Iyer
+INC-4108 | Wed 14 Jan 2026 | Finance ledger | Austin | Sev 4 | 219 min | change without testing | M. Lindqvist
+INC-4109 | Thu 15 Jan 2026 | Warehouse | Austin | Sev 3 | 21 min | supplier outage | R. Doyle
+INC-4110 | Sat 17 Jan 2026 | CRM | Munich | Sev 3 | 8 min | configuration error | R. Doyle
+INC-4111 | Sun 18 Jan 2026 | Warehouse | Dublin | Sev 3 | 185 min | hardware fault | R. Doyle
+INC-4112 | Tue 20 Jan 2026 | Warehouse | Munich | Sev 3 | 83 min | hardware fault | P. Nowak
+INC-4113 | Tue 20 Jan 2026 | Email | Leeds | Sev 3 | 6 min | change without testing | P. Nowak
+INC-4114 | Wed 21 Jan 2026 | Warehouse | Krakow | Sev 3 | 191 min | configuration error | P. Nowak
+INC-4115 | Fri 23 Jan 2026 | Finance ledger | Dublin | Sev 3 | 58 min | change without testing | T. Brandt
+INC-4116 | Sat 24 Jan 2026 | Payroll | Leeds | Sev 2 | 222 min | supplier outage | T. Brandt
+INC-4117 | Sat 24 Jan 2026 | Payroll | Leeds | Sev 2 | 70 min | change without testing | T. Brandt
+INC-4118 | Sun 25 Jan 2026 | Intranet | Krakow | Sev 2 | 415 min | expired certificate | A. Iyer
+INC-4119 | Mon 26 Jan 2026 | Payroll | Austin | Sev 3 | 163 min | supplier outage | T. Brandt
+INC-4120 | Wed 28 Jan 2026 | Email | Krakow | Sev 2 | 43 min | hardware fault | S. Okafor
+INC-4121 | Fri 30 Jan 2026 | Warehouse | Leeds | Sev 2 | 165 min | unknown | S. Okafor
+INC-4122 | Sun 01 Feb 2026 | Finance ledger | Krakow | Sev 3 | 111 min | change without testing | R. Doyle
+INC-4123 | Sun 01 Feb 2026 | Intranet | Leeds | Sev 4 | 104 min | expired certificate | T. Brandt
+INC-4124 | Mon 02 Feb 2026 | VPN | Leeds | Sev 2 | 50 min | unknown | P. Nowak
+INC-4125 | Tue 03 Feb 2026 | Intranet | Austin | Sev 2 | 188 min | unknown | S. Okafor
+INC-4126 | Wed 04 Feb 2026 | File share | Austin | Sev 3 | 161 min | full disk | M. Lindqvist
+INC-4127 | Thu 05 Feb 2026 | Warehouse | Dublin | Sev 1 | 109 min | supplier outage | R. Doyle
+INC-4128 | Thu 05 Feb 2026 | Email | Munich | Sev 3 | 150 min | unknown | R. Doyle
+INC-4129 | Fri 06 Feb 2026 | Email | Krakow | Sev 4 | 172 min | configuration error | T. Brandt
+INC-4130 | Sun 08 Feb 2026 | Email | Austin | Sev 1 | 8 min | supplier outage | M. Lindqvist
+INC-4131 | Tue 10 Feb 2026 | Intranet | Dublin | Sev 1 | 166 min | change without testing | R. Doyle
+INC-4132 | Thu 12 Feb 2026 | Intranet | Munich | Sev 2 | 22 min | change without testing | T. Brandt
+INC-4133 | Fri 13 Feb 2026 | Payroll | Leeds | Sev 4 | 91 min | hardware fault | A. Iyer
+INC-4134 | Sun 15 Feb 2026 | CRM | Krakow | Sev 4 | 11 min | configuration error | T. Brandt
+INC-4135 | Sun 15 Feb 2026 | Finance ledger | Krakow | Sev 3 | 159 min | change without testing | R. Doyle
+INC-4136 | Tue 17 Feb 2026 | CRM | Munich | Sev 4 | 190 min | hardware fault | A. Iyer
+INC-4137 | Thu 19 Feb 2026 | File share | Krakow | Sev 3 | 142 min | change without testing | T. Brandt
+INC-4138 | Thu 19 Feb 2026 | Intranet | Austin | Sev 2 | 9 min | expired certificate | A. Iyer
+INC-4139 | Thu 19 Feb 2026 | File share | Austin | Sev 3 | 128 min | expired certificate | R. Doyle
+INC-4140 | Fri 20 Feb 2026 | Intranet | Leeds | Sev 3 | 55 min | supplier outage | M. Lindqvist
+INC-4141 | Sun 22 Feb 2026 | File share | Krakow | Sev 4 | 87 min | hardware fault | M. Lindqvist
+INC-4142 | Mon 23 Feb 2026 | Finance ledger | Leeds | Sev 4 | 102 min | expired certificate | M. Lindqvist
+INC-4143 | Tue 24 Feb 2026 | Email | Leeds | Sev 3 | 218 min | unknown | R. Doyle
+INC-4144 | Thu 26 Feb 2026 | CRM | Munich | Sev 4 | 32 min | supplier outage | M. Lindqvist
+INC-4145 | Fri 27 Feb 2026 | Finance ledger | Krakow | Sev 3 | 130 min | full disk | A. Iyer
+INC-4146 | Sun 01 Mar 2026 | File share | Munich | Sev 2 | 12 min | hardware fault | T. Brandt
+INC-4147 | Sun 01 Mar 2026 | Intranet | Austin | Sev 3 | 170 min | configuration error | R. Doyle
+INC-4148 | Mon 02 Mar 2026 | VPN | Austin | Sev 2 | 60 min | unknown | A. Iyer
+INC-4149 | Tue 03 Mar 2026 | Email | Krakow | Sev 3 | 10 min | configuration error | M. Lindqvist
+INC-4150 | Wed 04 Mar 2026 | Email | Dublin | Sev 4 | 33 min | supplier outage | A. Iyer
+INC-4151 | Fri 06 Mar 2026 | Single sign-on | Dublin | Sev 3 | 55 min | configuration error | M. Lindqvist
+INC-4152 | Sat 07 Mar 2026 | Payroll | Krakow | Sev 3 | 13 min | expired certificate | M. Lindqvist
+INC-4153 | Sun 08 Mar 2026 | Email | Krakow | Sev 4 | 262 min | unknown | R. Doyle
+INC-4154 | Tue 10 Mar 2026 | Finance ledger | Leeds | Sev 3 | 54 min | full disk | R. Doyle
+INC-4155 | Thu 12 Mar 2026 | Single sign-on | Krakow | Sev 3 | 56 min | change without testing | A. Iyer
+INC-4156 | Sat 14 Mar 2026 | CRM | Leeds | Sev 2 | 103 min | unknown | M. Lindqvist
+INC-4157 | Mon 16 Mar 2026 | Single sign-on | Munich | Sev 4 | 223 min | change without testing | T. Brandt
+INC-4158 | Mon 16 Mar 2026 | Payroll | Krakow | Sev 3 | 111 min | configuration error | P. Nowak
+INC-4159 | Mon 16 Mar 2026 | Warehouse | Dublin | Sev 3 | 12 min | expired certificate | M. Lindqvist
+INC-4160 | Wed 18 Mar 2026 | Email | Krakow | Sev 2 | 136 min | unknown | T. Brandt
+INC-4161 | Fri 20 Mar 2026 | File share | Krakow | Sev 3 | 180 min | change without testing | S. Okafor
+INC-4162 | Sun 22 Mar 2026 | Intranet | Austin | Sev 3 | 137 min | supplier outage | T. Brandt
+INC-4163 | Mon 23 Mar 2026 | Intranet | Krakow | Sev 4 | 226 min | unknown | S. Okafor
+INC-4164 | Tue 24 Mar 2026 | Email | Austin | Sev 3 | 150 min | supplier outage | P. Nowak
+INC-4165 | Thu 26 Mar 2026 | CRM | Austin | Sev 1 | 100 min | change without testing | R. Doyle
+INC-4166 | Sat 28 Mar 2026 | Finance ledger | Austin | Sev 4 | 148 min | change without testing | R. Doyle
+INC-4167 | Mon 30 Mar 2026 | Email | Dublin | Sev 4 | 121 min | hardware fault | P. Nowak
+INC-4168 | Tue 31 Mar 2026 | Warehouse | Krakow | Sev 3 | 90 min | hardware fault | P. Nowak
+INC-4169 | Thu 02 Apr 2026 | Single sign-on | Dublin | Sev 2 | 162 min | change without testing | M. Lindqvist
+INC-4170 | Fri 03 Apr 2026 | Payroll | Dublin | Sev 2 | 62 min | change without testing | M. Lindqvist
+INC-4171 | Sat 04 Apr 2026 | Single sign-on | Leeds | Sev 3 | 30 min | supplier outage | T. Brandt
+INC-4172 | Sat 04 Apr 2026 | Intranet | Leeds | Sev 3 | 228 min | hardware fault | P. Nowak
+INC-4173 | Mon 06 Apr 2026 | Finance ledger | Austin | Sev 3 | 141 min | expired certificate | A. Iyer
+INC-4174 | Mon 06 Apr 2026 | VPN | Dublin | Sev 2 | 57 min | unknown | T. Brandt
+INC-4175 | Wed 08 Apr 2026 | Warehouse | Austin | Sev 2 | 142 min | full disk | S. Okafor
+INC-4176 | Thu 09 Apr 2026 | Single sign-on | Leeds | Sev 3 | 84 min | unknown | S. Okafor
+INC-4177 | Fri 10 Apr 2026 | Warehouse | Dublin | Sev 2 | 65 min | change without testing | R. Doyle
+INC-4178 | Sat 11 Apr 2026 | Finance ledger | Dublin | Sev 3 | 111 min | supplier outage | A. Iyer
+INC-4179 | Sun 12 Apr 2026 | Warehouse | Krakow | Sev 3 | 208 min | change without testing | S. Okafor
+INC-4180 | Tue 14 Apr 2026 | Single sign-on | Munich | Sev 2 | 133 min | full disk | M. Lindqvist
+INC-4181 | Thu 16 Apr 2026 | Warehouse | Dublin | Sev 3 | 10 min | change without testing | T. Brandt
+INC-4182 | Sat 18 Apr 2026 | File share | Leeds | Sev 2 | 33 min | expired certificate | S. Okafor
+INC-4183 | Sun 19 Apr 2026 | CRM | Austin | Sev 1 | 178 min | supplier outage | R. Doyle
+INC-4184 | Mon 20 Apr 2026 | Finance ledger | Krakow | Sev 3 | 94 min | hardware fault | T. Brandt
+INC-4185 | Tue 21 Apr 2026 | Payroll | Dublin | Sev 4 | 50 min | hardware fault | M. Lindqvist
+INC-4186 | Thu 23 Apr 2026 | Single sign-on | Krakow | Sev 4 | 158 min | change without testing | T. Brandt
+INC-4187 | Thu 23 Apr 2026 | Single sign-on | Dublin | Sev 4 | 184 min | configuration error | A. Iyer
+INC-4188 | Sat 25 Apr 2026 | Warehouse | Austin | Sev 3 | 91 min | configuration error | M. Lindqvist
+INC-4189 | Sun 26 Apr 2026 | CRM | Leeds | Sev 4 | 540 min | change without testing | M. Lindqvist
+INC-4190 | Tue 28 Apr 2026 | Single sign-on | Krakow | Sev 4 | 107 min | expired certificate | S. Okafor
+INC-4191 | Tue 28 Apr 2026 | Single sign-on | Munich | Sev 3 | 6 min | configuration error | A. Iyer
+INC-4192 | Thu 30 Apr 2026 | Payroll | Leeds | Sev 2 | 174 min | hardware fault | S. Okafor
+INC-4193 | Sat 02 May 2026 | Finance ledger | Austin | Sev 2 | 23 min | hardware fault | P. Nowak
+INC-4194 | Mon 04 May 2026 | Warehouse | Dublin | Sev 4 | 151 min | change without testing | T. Brandt
+INC-4195 | Mon 04 May 2026 | Warehouse | Munich | Sev 3 | 133 min | change without testing | S. Okafor
+INC-4196 | Mon 04 May 2026 | VPN | Dublin | Sev 2 | 48 min | unknown | A. Iyer
+INC-4197 | Wed 06 May 2026 | Finance ledger | Dublin | Sev 2 | 68 min | expired certificate | M. Lindqvist
+INC-4198 | Fri 08 May 2026 | Finance ledger | Austin | Sev 3 | 29 min | full disk | A. Iyer
+INC-4199 | Fri 08 May 2026 | Payroll | Krakow | Sev 4 | 44 min | hardware fault | S. Okafor
+INC-4200 | Sun 10 May 2026 | Payroll | Krakow | Sev 4 | 111 min | hardware fault | P. Nowak
+INC-4201 | Tue 12 May 2026 | Intranet | Munich | Sev 3 | 127 min | full disk | T. Brandt
+INC-4202 | Wed 13 May 2026 | Intranet | Dublin | Sev 1 | 66 min | supplier outage | A. Iyer
+INC-4203 | Thu 14 May 2026 | Finance ledger | Krakow | Sev 1 | 84 min | configuration error | R. Doyle
+INC-4204 | Sat 16 May 2026 | Single sign-on | Dublin | Sev 4 | 61 min | hardware fault | P. Nowak
+INC-4205 | Sun 17 May 2026 | Warehouse | Dublin | Sev 3 | 211 min | configuration error | P. Nowak
+INC-4206 | Mon 18 May 2026 | Warehouse | Austin | Sev 3 | 16 min | full disk | P. Nowak
+INC-4207 | Mon 18 May 2026 | Warehouse | Dublin | Sev 3 | 43 min | change without testing | P. Nowak
+INC-4208 | Tue 19 May 2026 | Finance ledger | Krakow | Sev 3 | 167 min | supplier outage | P. Nowak
+INC-4209 | Wed 20 May 2026 | Email | Munich | Sev 4 | 65 min | supplier outage | T. Brandt
+INC-4210 | Thu 21 May 2026 | Single sign-on | Munich | Sev 2 | 179 min | configuration error | A. Iyer
+INC-4211 | Sat 23 May 2026 | Warehouse | Munich | Sev 4 | 52 min | unknown | T. Brandt
+INC-4212 | Mon 25 May 2026 | Warehouse | Dublin | Sev 3 | 6 min | expired certificate | P. Nowak
+INC-4213 | Mon 25 May 2026 | Payroll | Dublin | Sev 2 | 75 min | change without testing | R. Doyle
+INC-4214 | Wed 27 May 2026 | Email | Austin | Sev 2 | 99 min | supplier outage | M. Lindqvist
+INC-4215 | Thu 28 May 2026 | Single sign-on | Munich | Sev 3 | 38 min | configuration error | R. Doyle
+INC-4216 | Thu 28 May 2026 | File share | Austin | Sev 4 | 200 min | expired certificate | P. Nowak
+INC-4217 | Sat 30 May 2026 | Intranet | Krakow | Sev 4 | 98 min | change without testing | T. Brandt
+INC-4218 | Sun 31 May 2026 | Intranet | Austin | Sev 4 | 215 min | unknown | P. Nowak
+INC-4219 | Mon 01 Jun 2026 | VPN | Munich | Sev 2 | 35 min | unknown | P. Nowak
+INC-4220 | Tue 02 Jun 2026 | Single sign-on | Austin | Sev 2 | 301 min | hardware fault | T. Brandt
+INC-4221 | Tue 02 Jun 2026 | Finance ledger | Austin | Sev 3 | 212 min | full disk | M. Lindqvist
+INC-4222 | Tue 02 Jun 2026 | CRM | Munich | Sev 2 | 173 min | supplier outage | A. Iyer
+INC-4223 | Wed 03 Jun 2026 | File share | Munich | Sev 2 | 40 min | expired certificate | A. Iyer
+INC-4224 | Fri 05 Jun 2026 | Single sign-on | Munich | Sev 4 | 86 min | full disk | T. Brandt
+INC-4225 | Sun 07 Jun 2026 | Intranet | Krakow | Sev 3 | 82 min | supplier outage | S. Okafor
+INC-4226 | Tue 09 Jun 2026 | Warehouse | Dublin | Sev 3 | 97 min | change without testing | A. Iyer
+INC-4227 | Thu 11 Jun 2026 | Finance ledger | Leeds | Sev 4 | 98 min | configuration error | T. Brandt
+INC-4228 | Fri 12 Jun 2026 | Email | Leeds | Sev 2 | 120 min | configuration error | M. Lindqvist
+INC-4229 | Fri 12 Jun 2026 | Warehouse | Austin | Sev 1 | 44 min | supplier outage | R. Doyle
+INC-4230 | Sun 14 Jun 2026 | Finance ledger | Dublin | Sev 3 | 82 min | configuration error | R. Doyle
+INC-4231 | Mon 15 Jun 2026 | CRM | Munich | Sev 4 | 84 min | change without testing | A. Iyer
+INC-4232 | Wed 17 Jun 2026 | Email | Dublin | Sev 4 | 170 min | hardware fault | A. Iyer
+INC-4233 | Thu 18 Jun 2026 | File share | Austin | Sev 3 | 121 min | hardware fault | M. Lindqvist
